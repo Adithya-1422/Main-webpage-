@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Project Portal & Tools</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root {
+      --accent: #0099f6;
+      --primary: #16192a;
+      --secondary: #ecf8f7;
+      --card-bg: #ffffffcc;
+      --card-radius: 22px;
+      --shadow: 0 8px 40px #7c9ba722, 0 4px 32px #0099f616;
+      --header-text: #0099f6;
+    }
+    body {
+      background: linear-gradient(120deg, #eaf6fb 0%, #ebedfa 80%);
+      min-height: 100vh;
+      margin: 0;
+      font-family: 'Montserrat', Arial, sans-serif;
+      color: #233;
+    }
+    header {
+      text-align: center;
+      padding: 36px 0 12px 0;
+    }
+    h1 {
+      font-size: 2.65rem;
+      color: var(--header-text);
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      margin-bottom: 0;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      background: #e4eff7cc;
+      position: sticky;
+      top: 0;
+      z-index: 99;
+      box-shadow: 0 2px 16px #afd1ee45;
+      padding: 0.5rem 0.5rem 0 0.5rem;
+      border-radius: 0 0 24px 24px;
+    }
+    .nav-btn {
+      background: linear-gradient(90deg, #e3f0fa 60%, #d2ffe5 100%);
+      border: none;
+      color: #0099f6;
+      font-weight: 700;
+      border-radius: 16px 16px 0 0;
+      padding: 10px 30px;
+      font-size: 1.1rem;
+      letter-spacing: .03em;
+      cursor: pointer;
+      margin-top: 8px;
+      box-shadow: 0 2px 8px #eef9fa51;
+      transition: background 0.18s, color 0.18s, box-shadow 0.15s;
+      outline: none;
+    }
+    .nav-btn.active {
+      background: linear-gradient(90deg, #97efff 70%, #00d2ff 120%);
+      color: #2e1a6a;
+      box-shadow: 0 4px 22px #0099f6cc;
+    }
+    main {
+      max-width: 790px;
+      margin: 33px auto 0 auto;
+      padding: 0 12px 46px 12px;
+    }
+    section {
+      display: none;
+      margin-bottom: 28px;
+      background: var(--card-bg);
+      border-radius: var(--card-radius);
+      box-shadow: var(--shadow);
+      padding: 38px 28px 34px 28px;
+      min-height: 290px;
+      animation: fadeIn 0.7s;
+    }
+    section.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+    h2 {
+      color: #0099f6;
+      font-size: 1.55rem;
+      letter-spacing: 0.04em;
+      margin-top: 0;
+    }
+    h3 { color: #2e937a; margin-bottom: 7px; }
+    table {
+      margin-top: 18px;
+      width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #f7feffef;
+      color: #232;
+      box-shadow: 0 3px 14px #9be5d344;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 10px 13px;
+      text-align: center;
+      font-size: 1rem;
+    }
+    th {
+      background: #94f7e6;
+      color: #146b86;
+    }
+    tr:nth-child(even) td { background: #e2f7ff; }
+    tr:nth-child(odd) td { background: #e8fbf7; }
+    tr:hover td { background: #e0ffea; color: #008175;}
+    label {
+      display: block;
+      margin: 14px 0 6px 0;
+      color: #1fa48b;
+      font-weight: bold;
+      font-size: 1.06rem;
+    }
+    input[type="number"], input[type="text"], select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1.3px solid #b2d9f7;
+      background: #ecf8ff;
+      color: #334;
+      font-size: 1.08rem;
+      margin-bottom: 10px;
+      box-shadow: 0 1px 7px #2adecb16;
+      outline: none;
+      transition: border .12s;
+    }
+    input:focus, select:focus { border: 1.3px solid #1fa48b; }
+    button.calc-btn {
+      background: #0099f6;
+      color: #fff;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 32px;
+      margin-top: 8px;
+      font-size: 1.04rem;
+      cursor: pointer;
+      box-shadow: 0 2px 12px #19c2ebaa;
+      transition: background .17s;
+    }
+    button.calc-btn:hover {
+      background: #1fa48b;
+      color: #fff;
+    }
+    .result {
+      margin-top: 11px;
+      font-size: 1.19rem;
+      color: #3bb211;
+      font-weight: 700;
+    }
+    ul, p, td { font-size: 1.09rem;}
+    @media (max-width: 920px) {
+      main { max-width: 99vw;}
+      .section { padding:18px 6vw;}
+      h1 { font-size:2rem;}
+    }
+    @media (max-width: 530px) {
+      .nav-btn { font-size: 0.89rem; padding: 8px 8vw;}
+      .section { font-size:0.98rem; }
+      h2 { font-size:1.09rem;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>AI Project & Tool Suite</h1>
+  </header>
+  <nav>
+    <button class="nav-btn active" onclick="showSection('ai')">AI Project</button>
+    <button class="nav-btn" onclick="showSection('basic')">Basic Calculator</button>
+    <button class="nav-btn" onclick="showSection('area')">Area Calculator</button>
+    <button class="nav-btn" onclick="showSection('bmi')">BMI Calculator</button>
+    <button class="nav-btn" onclick="showSection('temp')">Temperature Converter</button>
+    <button class="nav-btn" onclick="showSection('si')">Simple Interest</button>
+    <button class="nav-btn" onclick="showSection('ci')">Compound Interest</button>
+  </nav>
+  <main>
+    <!-- AI PROJECT SECTION -->
+    <section id="ai" class="active">
+      <h2>AI Project Overview: D-BMLS</h2>
+      <p>
+        <b>Artificial Intelligence (AI)</b> is a branch of computer science that aims to create machines capable of mimicking human intelligence. It includes areas like <b>machine learning</b>, <b>natural language processing</b>, and <b>robotics</b>.
+      </p>
+      <p>
+        Pattern classification plays a pivotal role in a wide range of domains, including computer vision and healthcare.
+        The <b>Broad Learning System (BLS)</b> has attracted considerable attention for its competitive classification performance and computational efficiency. However, its reliance on randomly initialized parameters and lack of iterative updates often lead to performance instability. Directly applying backpropagation to refine these parameters may further result in overfitting.
+      </p>
+      <p>
+        <b>This research proposes a novel framework called the Discriminative Projective Dictionary Pair-based Broad Metric Learning System (D-BMLS)</b>. The foundation of this system is the Broad Metric Learning System (BMLS), which integrates a metric subsystem that employs iterative learning to reduce sensitivity to random initialization while leveraging the structural advantages of metric learning to suppress overfitting. This improves robustness, though it can introduce computational overhead and still struggle with nonlinear data due to BLS's dual-mapping structure.
+      </p>
+      <h3>Project Team</h3>
+      <table>
+        <tr><th>Name</th><th>Roll Number</th><th>Email</th><th>Specialization</th></tr>
+        <tr><td>Adithya</td><td>Vtu26268</td><td>adithya@1422</td><td>Ai&amp;ds</td></tr>
+        <tr><td>Bob</td><td>vtu3793</td><td>bob@aiworld.com</td><td>Computer Vision</td></tr>
+        <tr><td>Charile</td><td>Vtu26269</td><td>Charile@1422</td><td>AI&amp;dS</td></tr>
+        <tr><td>Delta</td><td>vtu3799</td><td>Delta@aiworld.com</td><td>Computer Vision</td></tr>
+        <tr><td>JOY</td><td>Vtu26298</td><td>JOY@1422</td><td>AI&amp;dS</td></tr>
+        <tr><td>Maya</td><td>vtu3703</td><td>maya@aiworld.com</td><td>Computer Vision</td></tr>
+      </table>
+      <h3>More about AI</h3>
+      <p>
+        <b>Artificial intelligence</b> (AI) is the capability of computational systems to perform tasks typically associated with human intelligence, such as <em>learning</em>, <em>reasoning</em>, <em>problem-solving</em>, <em>perception</em>, and <em>decision-making</em>. It is a field of research in computer science that develops and studies methods and software that enable machines to perceive their environment and use <b>learning</b> and <b>intelligence</b> to take actions that maximize their chances of achieving defined goals.
+      </p>
+      <ul>
+        <li>High-profile applications: web search engines, recommendation systems, virtual assistants, autonomous vehicles, AI art, strategy games.</li>
+        <li>Many applications are not seen as "AI" once they become mainstream.</li>
+        <li>Key subfields include: learning, reasoning, knowledge representation, planning, natural language processing, perception, robotics.</li>
+        <li>AI draws knowledge from psychology, linguistics, philosophy, neuroscience, and more.</li>
+        <li>Ongoing ambitions: artificial general intelligence (AGI)—AI performing any cognitive task at human level or better.</li>
+      </ul>
+      <!-- UPDATED INTERACTIVE SAMPLE DATA TABLE -->
+      <h3>Sample Data Table</h3>
+      <table>
+        <tr>
+          <th>Variable</th>
+          <th>Value</th>
+          <th>Calculation</th>
+        </tr>
+        <tr>
+          <td>First value</td>
+          <td><input type="number" id="samp1" value="0" oninput="updateSampleCalc()"></td>
+          <td rowspan="4" id="calcWorking" style="vertical-align:middle; font-weight:bold; font-size:1rem;"></td>
+        </tr>
+        <tr>
+          <td>Second value</td>
+          <td><input type="number" id="samp2" value="0" oninput="updateSampleCalc()"></td>
+        </tr>
+        <tr>
+          <td>Third value</td>
+          <td><input type="number" id="samp3" value="0" oninput="updateSampleCalc()"></td>
+        </tr>
+        <tr>
+          <td>Result</td>
+          <td><input type="text" id="sampRes" readonly style="background:#e4ffe4;"></td>
+        </tr>
+      </table>
+      <script>
+      function updateSampleCalc() {
+        let v1 = parseFloat(document.getElementById('samp1').value) || 0;
+        let v2 = parseFloat(document.getElementById('samp2').value) || 0;
+        let v3 = parseFloat(document.getElementById('samp3').value) || 0;
+        let sum = v1 + v2 + v3;
+        document.getElementById('sampRes').value = sum;
+        document.getElementById('calcWorking').innerHTML =
+          v1 + " + " + v2 + " + " + v3 + " = <b>" + sum + "</b>";
+      }
+      updateSampleCalc();
+      </script>
+    </section>
+    <!-- BASIC CALCULATOR -->
+    <section id="basic">
+      <h2>Basic Calculator</h2>
+      <form autocomplete="off" onsubmit="event.preventDefault(); basicCalc();">
+        <label>First Value:</label>
+        <input type="number" id="basicA" required step="any">
+        <label>Second Value:</label>
+        <input type="number" id="basicB" required step="any">
+        <label>Operation:</label>
+        <select id="basicOp">
+          <option value="+">+</option>
+          <option value="-">−</option>
+          <option value="*">×</option>
+          <option value="/">÷</option>
+        </select>
+        <button class="calc-btn" type="submit">Calculate</button>
+        <div class="result" id="basicResult"></div>
+      </form>
+    </section>
+    <!-- AREA CALCULATOR -->
+    <section id="area">
+      <h2>Area Calculator</h2>
+      <form autocomplete="off" onsubmit="event.preventDefault(); areaCalc();">
+        <label>Shape:</label>
+        <select id="shapeSel" onchange="updateShapeFields();">
+          <option value="circle">Circle</option>
+          <option value="rectangle">Rectangle</option>
+          <option value="triangle">Triangle</option>
+          <option value="square">Square</option>
+        </select>
+        <div id="shapeFields"></div>
+        <button class="calc-btn" type="submit">Calculate Area</button>
+        <div class="result" id="areaResult"></div>
+      </form>
+    </section>
+    <!-- BMI CALCULATOR -->
+    <section id="bmi">
+      <h2>BMI Calculator</h2>
+      <form autocomplete="off" onsubmit="event.preventDefault(); bmiCalc();">
+        <label>Height (cm):</label>
+        <input type="number" id="bmiHeight" required min="50" max="300">
+        <label>Weight (kg):</label>
+        <input type="number" id="bmiWeight" required min="10" max="500">
+        <button class="calc-btn" type="submit">Calculate BMI</button>
+        <div class="result" id="bmiResult"></div>
+      </form>
+    </section>
+    <!-- TEMPERATURE CONVERTER -->
+    <section id="temp">
+      <h2>Temperature Converter</h2>
+      <form autocomplete="off" onsubmit="event.preventDefault(); tempCalc();">
+        <label>Temperature:</label>
+        <input type="number" id="tempValue" required step="any">
+        <label>From:</label>
+        <select id="tempFrom">
+          <option value="C">Celsius</option>
+          <option value="F">Fahrenheit</option>
+          <option value="K">Kelvin</option>
+        </select>
+        <label>To:</label>
+        <select id="tempTo">
+          <option value="C">Celsius</option>
+          <option value="F">Fahrenheit</option>
+          <option value="K">Kelvin</option>
+        </select>
+        <button class="calc-btn" type="submit">Convert</button>
+        <div class="result" id="tempResult"></div>
+      </form>
+    </section>
+    <!-- SIMPLE INTEREST CALCULATOR -->
+    <section id="si">
+      <h2>Simple Interest Calculator</h2>
+      <form autocomplete="off" onsubmit="event.preventDefault(); siCalc();">
+        <label>Principal Amount (₹):</label>
+        <input type="number" id="siPrincipal" required min="0" step="any">
+        <label>Interest Rate (% per annum):</label>
+        <input type="number" id="siRate" required min="0" step="any">
+        <label>Time (years):</label>
+        <input type="number" id="siTime" required min="0" step="any">
+        <button class="calc-btn" type="submit">Calculate</button>
+        <div class="result" id="siResult"></div>
+      </form>
+    </section>
+    <!-- COMPOUND INTEREST CALCULATOR -->
+    <section id="ci">
+      <h2>Compound Interest Calculator</h2>
+      <form autocomplete="off" onsubmit="event.preventDefault(); ciCalc();">
+        <label>Principal Amount (₹):</label>
+        <input type="number" id="ciPrincipal" required min="0" step="any">
+        <label>Interest Rate (% per annum):</label>
+        <input type="number" id="ciRate" required min="0" step="any">
+        <label>Time (years):</label>
+        <input type="number" id="ciTime" required min="0" step="any">
+        <label>Compounded:</label>
+        <select id="ciFreq">
+          <option value="1">Yearly</option>
+          <option value="2">Half-yearly</option>
+          <option value="4">Quarterly</option>
+          <option value="12">Monthly</option>
+        </select>
+        <button class="calc-btn" type="submit">Calculate</button>
+        <div class="result" id="ciResult"></div>
+      </form>
+    </section>
+  </main>
+  <script>
+    // NAVIGATION
+    function showSection(id) {
+      document.querySelectorAll('main section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+      let navIds = ['ai', 'basic', 'area', 'bmi', 'temp', 'si', 'ci'];
+      document.querySelectorAll('.nav-btn')[navIds.indexOf(id)].classList.add('active');
+    }
+    // Basic Calculator logic
+    function basicCalc() {
+      let a = parseFloat(document.getElementById('basicA').value);
+      let b = parseFloat(document.getElementById('basicB').value);
+      let op = document.getElementById('basicOp').value;
+      let r = null;
+      if (op === "/" && b === 0) r = "Division by zero!";
+      else { r = eval(`${a}${op}${b}`); }
+      document.getElementById('basicResult').textContent = isNaN(r) ? 'Invalid input!' : `Result: ${r}`;
+    }
+    // Area Calculator logic
+    function updateShapeFields() {
+      let shape = document.getElementById('shapeSel').value;
+      let html = '';
+      if (shape === "circle") {
+        html = '<label>Radius:</label><input type="number" id="shapeRadius" required min="0" step="any">';
+      } else if (shape === "rectangle") {
+        html = '<label>Length:</label><input type="number" id="shapeLength" required min="0" step="any">';
+        html += '<label>Breadth:</label><input type="number" id="shapeBreadth" required min="0" step="any">';
+      } else if (shape === "triangle") {
+        html = '<label>Base:</label><input type="number" id="shapeBase" required min="0" step="any">';
+        html += '<label>Height:</label><input type="number" id="shapeHeight" required min="0" step="any">';
+      } else if (shape === "square") {
+        html = '<label>Side:</label><input type="number" id="shapeSide" required min="0" step="any">';
+      }
+      document.getElementById('shapeFields').innerHTML = html;
+      document.getElementById('areaResult').textContent = '';
+    }
+    updateShapeFields(); // initialize on page load
+    function areaCalc() {
+      let shape = document.getElementById('shapeSel').value;
+      let area, out = "";
+      if (shape === "circle") {
+        let r = parseFloat(document.getElementById('shapeRadius').value);
+        area = Math.PI * r * r; out = `Area: ${area.toFixed(3)}`;
+      } else if (shape === "rectangle") {
+        let l = parseFloat(document.getElementById('shapeLength').value);
+        let b = parseFloat(document.getElementById('shapeBreadth').value);
+        area = l * b; out = `Area: ${area.toFixed(3)}`;
+      } else if (shape === "triangle") {
+        let base = parseFloat(document.getElementById('shapeBase').value);
+        let height = parseFloat(document.getElementById('shapeHeight').value);
+        area = 0.5 * base * height; out = `Area: ${area.toFixed(3)}`;
+      } else if (shape === "square") {
+        let s = parseFloat(document.getElementById('shapeSide').value);
+        area = s * s; out = `Area: ${area.toFixed(3)}`;
+      }
+      document.getElementById('areaResult').textContent = isNaN(area) ? "Invalid input!" : out;
+    }
+    // BMI Calculator
+    function bmiCalc() {
+      let h = parseFloat(document.getElementById('bmiHeight').value)/100;
+      let w = parseFloat(document.getElementById('bmiWeight').value);
+      if (isNaN(h) || isNaN(w) || h<=0) {
+        document.getElementById('bmiResult').textContent = "Invalid input!"; return;
+      }
+      let bmi = w/(h*h);
+      let cat = '';
+      if (bmi < 18.5) cat = 'Underweight';
+      else if (bmi < 25) cat = 'Normal';
+      else if (bmi < 30) cat = 'Overweight';
+      else cat = 'Obese';
+      document.getElementById('bmiResult').textContent = `Your BMI: ${bmi.toFixed(2)} (${cat})`;
+    }
+    // Temperature Converter
+    function tempCalc() {
+      let v = parseFloat(document.getElementById('tempValue').value);
+      let from = document.getElementById('tempFrom').value;
+      let to = document.getElementById('tempTo').value;
+      if (isNaN(v)) {
+        document.getElementById('tempResult').textContent = "Invalid input!"; return;
+      }
+      let res = v;
+      if (from === 'F') res = (v - 32) * 5 / 9;
+      else if (from === 'K') res = v - 273.15;
+      if (to === 'F') res = res * 9 / 5 + 32;
+      else if (to === 'K') res = res + 273.15;
+      document.getElementById('tempResult').textContent = `${v}°${from} = ${res.toFixed(2)}°${to}`;
+    }
+    // Simple Interest
+    function siCalc() {
+      let p = parseFloat(document.getElementById('siPrincipal').value);
+      let r = parseFloat(document.getElementById('siRate').value);
+      let t = parseFloat(document.getElementById('siTime').value);
+      let si = p*r*t/100;
+      let txt = (isNaN(si)) ? "Invalid input!" : `Simple Interest: ₹${si.toFixed(2)} | Total: ₹${(p+si).toFixed(2)}`;
+      document.getElementById('siResult').textContent = txt;
+    }
+    // Compound Interest
+    function ciCalc() {
+      let p = parseFloat(document.getElementById('ciPrincipal').value);
+      let r = parseFloat(document.getElementById('ciRate').value);
+      let t = parseFloat(document.getElementById('ciTime').value);
+      let n = parseInt(document.getElementById('ciFreq').value);
+      if (isNaN(p) || isNaN(r) || isNaN(t) || isNaN(n)) {
+        document.getElementById('ciResult').textContent = "Invalid input!"; return;
+      }
+      let A = p * Math.pow((1 + (r/(100*n))), n*t);
+      let ci = A - p;
+      document.getElementById('ciResult').textContent = `CI: ₹${ci.toFixed(2)} | Total: ₹${A.toFixed(2)}`;
+    }
+  </script>
+</body>
+</html>
